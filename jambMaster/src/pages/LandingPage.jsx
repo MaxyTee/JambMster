@@ -268,7 +268,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-2 mb-4">
                 <GraduationCap className="text-blue-600" size={24} />
                 <span className="text-lg font-bold text-gray-900">
-                  AcademicArchitect
+                  Jamb Master
                 </span>
               </div>
               <p className="text-sm text-gray-600">

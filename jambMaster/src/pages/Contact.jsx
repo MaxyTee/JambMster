@@ -22,8 +22,8 @@ const CONTACT_INFO = [
   {
     icon: <Mail className="text-blue-600" size={24} />,
     title: "Email",
-    details: "support@academicarchitect.com",
-    action: "mailto:support@academicarchitect.com",
+    details: "support@Jamb Master.com",
+    action: "mailto:support@Jamb Master.com",
   },
   {
     icon: <Phone className="text-blue-600" size={24} />,
