@@ -10,10 +10,17 @@ import Overview from "./pages/StudentPage/OverviewPage";
 import LoginPage from "./pages/AuthPage/LoginPage";
 import ExamSetup from "./pages/StudentPage/ExamSetup";
 import SignupPage from "./pages/AuthPage/SignupPage";
+import Lessons from "./pages/MainLessonPage";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   const router = createBrowserRouter([
     { path: "/", element: <LandingPage /> },
+    { path: "/Lessons", element: <Lessons /> },
+    { path: "/About", element: <About /> },
+    { path: "/Contact", element: <Contact /> },
+
     { path: "*", element: <NoteFoundPage /> },
     { path: "/dashboard", element: <Overview /> },
     { path: "/lessonPage", element: <LessonsPage /> },

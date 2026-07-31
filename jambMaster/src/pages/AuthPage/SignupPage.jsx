@@ -1,11 +1,14 @@
 // import { useState } from "react";
 import { Mail, Lock, Users, ArrowRight, ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
 
 // ─── Avatar Stack ─────────────────────────────────────────────────────────────
 function AvatarStack() {
   const colors = ["bg-blue-300", "bg-indigo-300", "bg-sky-300"];
   const initials = ["A", "B", "C"];
+
   return (
     <div className="flex -space-x-3">
       {initials.map((init, i) => (
@@ -21,50 +24,51 @@ function AvatarStack() {
 }
 
 // ─── Input Field ──────────────────────────────────────────────────────────────// eslint-disable-next-line no-unused-vars
-function TextInput({ label, type = "text", placeholder }) {
+function TextInput({
+  label,
+  type = "text",
+  placeholder,
+  name,
+  value,
+  onChange,
+}) {
   return (
     <div className="space-y-1.5">
       <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-400 ml-1">
         {label}
       </label>
+
       <input
         type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
         placeholder={placeholder}
-        className="w-full px-5 py-4 rounded-xl bg-white border-0 ring-1 ring-slate-200 focus:ring-2 focus:ring-[#003f87] outline-none transition-all placeholder:text-slate-300 text-slate-800 font-medium text-sm"
+        className="w-full px-5 py-4 rounded-xl bg-white border-0 ring-1 ring-slate-200"
       />
     </div>
   );
 }
 
-function SelectInput({ label, options }) {
+function SelectInput({ label, options, name, value, onChange }) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-[10px] uppercase tracking-widest font-bold text-slate-400 ml-1">
-        {label}
-      </label>
-      <div className="relative">
-        <select
-          defaultValue=""
-          className="w-full px-5 py-4 rounded-xl bg-white border-0 ring-1 ring-slate-200 focus:ring-2 focus:ring-[#003f87] outline-none transition-all text-slate-800 font-medium text-sm appearance-none cursor-pointer"
-        >
-          <option value="" disabled>
-            Select your department
+      <label>{label}</label>
+
+      <select name={name} value={value} onChange={onChange}>
+        <option value="" disabled>
+          Select your department
+        </option>
+
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
           </option>
-          {options.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          size={18}
-          className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-slate-400"
-        />
-      </div>
+        ))}
+      </select>
     </div>
   );
 }
-
 // ─── Social Button ────────────────────────────────────────────────────────────
 // eslint-disable-next-line no-unused-vars
 function SocialButton({ icon: Icon, label }) {
@@ -83,7 +87,35 @@ function SocialButton({ icon: Icon, label }) {
 
 // ─── Main Signup Page ──────────────────────────────────────────────────────────
 export default function SignupPage() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    department: "",
+  });
   const navigate = useNavigate();
+  const { signup, error } = useAuthStore();
+  console.log("useAuthStore", useAuthStore);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    console.log(formData);
+    try {
+      // console.log(formData);
+      // await signup(formData.email, formData.password, formData.fullName);
+      // navigate("/dashboard");
+    } catch (error) {
+      console.log(error);
+    }
+  };
   //   const [remember, setRemember] = useState(false);
 
   return (
@@ -126,7 +158,7 @@ export default function SignupPage() {
 
         {/* ── Form Side ── */}
         <div className="bg-white p-8 md:p-8 flex flex-col justify-center">
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-6" onSubmit={handleSignUp}>
             {/* Email */}
             <div className="lg:col-span-7">
               <div className="bg-white/70 backdrop-blur-xl p-8 md:p-10 rounded-xl border border-white/40">
@@ -139,28 +171,39 @@ export default function SignupPage() {
                   </p>
                 </div>
 
-                <form
-                  className="space-y-6"
-                  onSubmit={(e) => e.preventDefault()}
-                >
+                <div className="space-y-6">
                   <TextInput
                     label="Full Name"
-                    type="text"
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleChange}
                     placeholder="e.g. Alex Johnson"
                   />
+
                   <TextInput
                     label="Academic Email"
                     type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
                     placeholder="alex@university.edu"
                   />
+
                   <SelectInput
                     label="Department"
+                    name="department"
+                    value={formData.department}
+                    onChange={handleChange}
                     options={[
                       { value: "science", label: "Science" },
                       { value: "art", label: "Art" },
                       { value: "commercial", label: "Commercial" },
                     ]}
                   />
+
+                  {/* {error && (
+                    <p className="text-red-500 text-sm text-center">{error}</p>
+                  )} */}
 
                   <div className="pt-4">
                     <button
@@ -172,7 +215,7 @@ export default function SignupPage() {
                       <ArrowRight size={18} />
                     </button>
                   </div>
-                </form>
+                </div>
 
                 <div className="mt-6 text-center">
                   <p className="text-sm text-slate-500">
@@ -196,13 +239,12 @@ export default function SignupPage() {
               </div>
             </div>
             {/* Sign Up */}
-            {/* <button
-              onClick={() => navigate("/dashboard")}
+            <button
               type="submit"
               className="w-full py-4 bg-[#003f87] text-white font-bold rounded-xl text-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-lg shadow-blue-900/10"
             >
               Sign Up
-            </button> */}
+            </button>
           </form>
         </div>
       </div>
