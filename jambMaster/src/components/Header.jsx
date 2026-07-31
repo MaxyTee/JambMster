@@ -33,7 +33,10 @@ const Header = () => {
               <GraduationCap className="text-white" size={20} />
             </div>
             <span className="text-xl font-bold text-gray-900">
-              Academic<span className="text-blue-600">Architect</span>
+              Jamb
+              <span className="text-blue-600">
+                <em>Master</em>
+              </span>
             </span>
           </Link>
 
